@@ -122,7 +122,7 @@ modules:
       - type: git
         url: https://github.com/odamex/odamex.git
         tag: 12.4.0
-        commit: adf246ea81f4f0572743d675d508adc0062a5d62
+        commit: b3c390719f1f5a35b8a763d445789698b1fb5d4b
       - type: file
         path: net.odamex.Odamex.releases.xml
         dest: packaging/linux
