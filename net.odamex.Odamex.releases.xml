@@ -1,4 +1,10 @@
 <releases>
+  <release version="12.4.0" date="2026-12-04">
+    <url type="details">https://github.com/odamex/odamex/releases/tag/12.4.0</url>
+    <description>
+      <p>This is the final 12.x maintainenance update before 12.4.0. See full release notes for more info.</p>
+    </description>
+  </release>
   <release version="12.3.0" date="2026-08-06">
     <url type="details">https://github.com/odamex/odamex/releases/tag/12.3.0</url>
     <description>
