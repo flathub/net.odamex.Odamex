@@ -48,6 +48,7 @@ modules:
   # cpptrace dependencies
   - name: libdwarf
     buildsystem: cmake-ninja
+    builddir: true
     config-opts:
       - -D BUILD_DWARFDUMP=OFF
     sources:
@@ -58,6 +59,7 @@ modules:
   # Odalaunch dependencies
   - name: WxWidgets
     buildsystem: cmake-ninja
+    builddir: true
     config-opts:
       - -D wxBUILD_SHARED=ON
       - -D wxBUILD_TESTS=OFF
@@ -86,6 +88,7 @@ modules:
   # Odamex (combined)
   - name: Odamex
     buildsystem: cmake-ninja
+    builddir: true
     config-opts:
       - -D CMAKE_BUILD_TYPE=RelWithDebInfo
       - -D BUILD_OR_FAIL=1
@@ -96,11 +99,17 @@ modules:
       - -D BUILD_TESTS=0
       - -D USE_INTERNAL_LIBS=0
       - -D ODAMEX_INSTALL_BINDIR=/app/bin
-      - -D ODAMEX_INSTALL_DATADIR=/run/host/usr/share
+      - -D ODAMEX_INSTALL_DATADIR=/app/share
       - -D USE_EXTERNAL_LIBDWARF=1
       - -D ODAMEX_NO_GITVER=1
+      - -D ODAMEX_UPDATE_CVARDOCS=0
     post-install:
-      - ./packaging/flatpak/flatpak-post-install.sh
+      # Install timidity config
+      - install -Dm644 ../packaging/flatpak/timidity.cfg /app/etc/timidity.cfg
+      # Install helper script
+      - install -Dm755 ../packaging/flatpak/select-exe.sh /app/bin/select-exe
+      # Install shell integration
+      - install -Dm644 ../packaging/flatpak/posix_aliases.sh /app/share/odamex/shell/posix_aliases.sh
       # delete files that cleanup can't see
       - rm -rf /app/bin/wx*
       - rm -rf /app/lib/cmake
@@ -112,8 +121,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/odamex/odamex.git
-        tag: 12.3.0
-        commit: 98b37b568ef86b7bae474975b7151339a1052d7a
+        tag: 12.4.0
+        commit: adf246ea81f4f0572743d675d508adc0062a5d62
       - type: file
         path: net.odamex.Odamex.releases.xml
         dest: packaging/linux
